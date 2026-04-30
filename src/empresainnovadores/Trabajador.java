@@ -11,8 +11,11 @@ package empresainnovadores;
 public class Trabajador {
     private String nombre;
     private String tipoDocumento;
+    private String nroDocumento;
     private String regimen;
-    private String fondoPension;
+    private int pago;
+    private String tipoPension;
+    private int fondoPension;
 
     public String getNombre() {
         return nombre;
@@ -27,7 +30,33 @@ public class Trabajador {
     }
 
     public void setTipoDocumento(String tipoDocumento) {
-        this.tipoDocumento = tipoDocumento;
+        if(tipoDocumento.equalsIgnoreCase("DNI") || tipoDocumento.equalsIgnoreCase("RT")){
+            this.tipoDocumento=tipoDocumento;
+            System.out.println("valor correcto");
+        }else{
+            System.out.println("Error tipo docuemnto inválido");
+        }
+    }
+
+    public String getNroDocumento() {
+        return nroDocumento;
+    }
+
+    public void setNroDocumento(String nroDocumento) {
+        if(this.tipoDocumento.equalsIgnoreCase("DNI")){
+            if(nroDocumento.length()==8){
+                this.nroDocumento = nroDocumento;
+            }
+            else{
+                System.out.println("Error cantidad de digitos debe ser 8");
+            }
+        }else if(this.tipoDocumento.equalsIgnoreCase("RT")){
+            if(nroDocumento.length()==11){
+                this.nroDocumento = nroDocumento;
+            }else{
+                System.out.println("Error cantidad de digitos debe ser 11");
+            }
+        }
     }
 
     public String getRegimen() {
@@ -38,15 +67,52 @@ public class Trabajador {
         this.regimen = regimen;
     }
 
-    public String getFondoPension() {
+    public int getPago() {
+        return pago;
+    }
+
+    public void setPago(int pago) {
+        this.pago = pago;
+    }
+
+    public String getTipoPension() {
+        return tipoPension;
+    }
+
+    public void setTipoPension(String tipoPension) {
+        if(tipoPension.equalsIgnoreCase("AFP integrada") || tipoDocumento.equalsIgnoreCase("AFP prima")
+                || tipoDocumento.equalsIgnoreCase("AFP habitat")|| tipoDocumento.equalsIgnoreCase("ONP")){
+            this.tipoPension=tipoPension;
+            System.out.println("valor correcto");
+        }else{
+            System.out.println("Error tipo docuemnto inválido");
+        }
+    }
+
+    public int getFondoPension() {
         return fondoPension;
     }
 
-    public void setFondoPension(String fondoPension) {
+    public void setFondoPension(int fondoPension) {
         this.fondoPension = fondoPension;
     }
+
     
     
-            
+    public void Pension() {
+        if(tipoPension.equalsIgnoreCase("AFP integrada")){
+            this.fondoPension = (int) (this.pago*0.121);
+        }else if(tipoPension.equalsIgnoreCase("AFP prima")){
+            this.fondoPension = (int) (this.pago*0.125);
+        }else if(tipoPension.equalsIgnoreCase("AFP habitat")){
+            this.fondoPension = (int) (this.pago*0.127);
+        }else if(tipoPension.equalsIgnoreCase("ONP")){
+            this.fondoPension = (int) (this.pago*0.13);
+        }
+    }
     
+    public void VerDatos(){
+        System.out.println("TRABAJADORES: Nombre: " + this.nombre + " Documento: " + this.tipoDocumento +
+                " Regimen: " + this.regimen + " Pencion: " + this.fondoPension);
+    }
 }
