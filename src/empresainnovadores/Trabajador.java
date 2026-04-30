@@ -35,7 +35,7 @@ public class Trabajador {
             this.tipoDocumento=tipoDocumento;
             System.out.println("valor correcto");
         }else{
-            System.out.println("Error tipo docuemnto inválido");
+            System.out.println("Error tipo docuemnto invalido");
         }
     }
 
@@ -65,11 +65,11 @@ public class Trabajador {
     }
 
     public void setRegimen(String regimen) {
-        if(regimen.equalsIgnoreCase("Regimen 728") || regimen.equalsIgnoreCase("Locación de servicios")){
+        if(regimen.equalsIgnoreCase("Regimen 728") || regimen.equalsIgnoreCase("Locacion de servicios")){
             this.regimen=regimen;
             System.out.println("valor correcto");
         }else{
-            System.out.println("Error tipo docuemnto inválido");
+            System.out.println("Error tipo de regimen invalido");
         }
     }
 
@@ -87,11 +87,11 @@ public class Trabajador {
 
     public void setTipoPension(String tipoPension) {
         if(tipoPension.equalsIgnoreCase("AFP integrada") || tipoDocumento.equalsIgnoreCase("AFP prima")
-                || tipoDocumento.equalsIgnoreCase("AFP habitat")|| tipoDocumento.equalsIgnoreCase("ONP")){
+                || tipoDocumento.equalsIgnoreCase("AFP habitat")){
             this.tipoPension=tipoPension;
             System.out.println("valor correcto");
         }else{
-            System.out.println("Error tipo docuemnto inválido");
+            System.out.println("Error tipo de pension invalida");
         }
     }
 
@@ -108,24 +108,13 @@ public class Trabajador {
     }
 
     public void setBonificacion(String bonificacion) {
-        if(regimen.equalsIgnoreCase("Locación de servicios")){
-             if(bonificacion.equalsIgnoreCase("Asignacion familiar")
+         if(bonificacion.equalsIgnoreCase("Pacto colectivo") || bonificacion.equalsIgnoreCase("Asignacion familiar")
                 || bonificacion.equalsIgnoreCase("Bono nocturno")){
             this.bonificacion=bonificacion;
             System.out.println("valor correcto");
         }else{
-            System.out.println("Error tipo docuemnto inválido");
+            System.out.println("Error tipo bonificacion invalido");
         }
-        }else{
-             if(bonificacion.equalsIgnoreCase("Pacto colectivo") || bonificacion.equalsIgnoreCase("Asignacion familiar")
-                || bonificacion.equalsIgnoreCase("Bono nocturno")){
-            this.bonificacion=bonificacion;
-            System.out.println("valor correcto");
-        }else{
-            System.out.println("Error tipo docuemnto inválido");
-        }
-        }
-       
     }
     
     public void Pago(){
@@ -135,8 +124,6 @@ public class Trabajador {
             this.pago = 110;
         }else if(tipoPension.equalsIgnoreCase("AFP habitat")){
             this.pago = 120;
-        }else if(tipoPension.equalsIgnoreCase("ONP")){
-            this.pago = 130;
         }
     }
     
@@ -147,8 +134,6 @@ public class Trabajador {
             this.fondoPension = (int) (this.pago*0.125);
         }else if(tipoPension.equalsIgnoreCase("AFP habitat")){
             this.fondoPension = (int) (this.pago*0.127);
-        }else if(tipoPension.equalsIgnoreCase("ONP")){
-            this.fondoPension = (int) (this.pago*0.13);
         }
     }
     
@@ -164,7 +149,8 @@ public class Trabajador {
 
     
     public void VerDatos(){
-        System.out.println("TRABAJADORES: Nombre: " + this.nombre + " Documento: " + this.tipoDocumento +
-                " Regimen: " + this.regimen + " Pencion: " + this.fondoPension);
+        System.out.println("TRABAJADORES: Nombre: " + this.nombre + " Tipo de documento: " + this.tipoDocumento +
+               " Numero de documento: "+ this.nroDocumento+ " Regimen: " + this.regimen + 
+                " Pencion: " + this.fondoPension +" Bonificacion: "+this.bonificacion+" Pago: " +this.pago);
     }
 }
